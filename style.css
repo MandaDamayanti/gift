@@ -10,8 +10,8 @@ html {
 
 body {
   font-family: Georgia, serif;
-  background: #fff8f2;
-  color: #69404a;
+  background: #fff8f3;
+  color: #70434e;
   overflow-x: hidden;
 }
 
@@ -20,43 +20,56 @@ body {
 }
 
 button {
-  cursor: pointer;
   font-family: inherit;
+  cursor: pointer;
   border: none;
 }
 
 /* HALAMAN AWAL */
 
 .opening {
+  min-height: 100vh;
   min-height: 100svh;
+
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
   text-align: center;
+  padding: 25px;
+
   background: #fffaf5;
-  padding: 24px;
 }
 
-.opening-content h1 {
+.envelope {
+  font-size: 70px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.opening h1 {
   font-size: clamp(32px, 8vw, 55px);
   margin: 15px 0;
 }
 
-.envelope {
-  font-size: 65px;
-}
-
-.opening-content p {
-  color: #98767b;
+.opening p {
+  color: #99757d;
   margin-bottom: 25px;
 }
 
 #openBtn {
-  padding: 13px 40px;
-  background: #bd7486;
-  color: white;
+  padding: 14px 35px;
   border-radius: 30px;
+
+  background: #b96e83;
+  color: white;
+
   font-size: 17px;
+  transition: 0.3s;
+}
+
+#openBtn:hover {
+  background: #974e65;
+  transform: scale(1.05);
 }
 
 /* HALAMAN KEJUTAN */
@@ -66,79 +79,107 @@ button {
 }
 
 .hero {
+  min-height: 100vh;
   min-height: 100svh;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   text-align: center;
   padding: 30px 20px;
+
   background: linear-gradient(160deg, #fff5ed, #f5d4dc, #fff8f2);
-}
-
-.hero h1 {
-  font-size: clamp(38px, 9vw, 75px);
-  line-height: 1.1;
-  margin: 18px 0;
-  color: #9d5065;
-}
-
-.hero p {
-  line-height: 1.6;
-}
-
-.small {
-  letter-spacing: 5px;
-  font-size: 13px;
 }
 
 .flower {
   font-size: 75px;
-  animation: sway 3s ease-in-out infinite;
+  animation: float 3s infinite ease-in-out;
 }
 
-.scroll-text {
+.date {
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-top: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 75px);
+  line-height: 1.15;
+  color: #a45169;
+  margin: 20px 0;
+}
+
+.subtitle {
+  font-size: clamp(16px, 4vw, 22px);
+  line-height: 1.6;
+}
+
+.scroll-down {
   margin-top: 40px;
   font-size: 14px;
-  animation: bounce 2s infinite;
+  animation: float 2s infinite ease-in-out;
 }
 
-/* PESAN */
+/* PESAN IBU */
 
 .message {
-  padding: 80px 24px;
+  padding: 60px 20px;
   text-align: center;
-  max-width: 700px;
+}
+
+.message-card {
+  max-width: 650px;
   margin: auto;
+
+  padding: 35px 22px;
+  background: white;
+  border-radius: 22px;
+
+  box-shadow: 0 6px 25px #a4516915;
+}
+
+.flower-small {
+  font-size: 45px;
 }
 
 h2 {
   font-size: clamp(28px, 6vw, 42px);
+  color: #a45169;
   margin-bottom: 18px;
-  color: #a9566c;
 }
 
 .message p {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.9;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+}
+
+.signature {
+  font-style: italic;
+  color: #b36c80;
 }
 
 /* FOTO MOMENTS */
 
 .moments {
-  padding: 60px 16px;
   background: #f8e5e8;
+  padding: 60px 15px;
   text-align: center;
 }
 
 .slider {
   display: flex;
-  gap: 18px;
+  gap: 16px;
+
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 20px 4px;
+
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 10px 0;
 }
 
 .slider::-webkit-scrollbar {
@@ -146,17 +187,20 @@ h2 {
 }
 
 .photo-card {
-  flex: 0 0 85%;
-  max-width: 350px;
-  margin: 0 auto;
-  padding: 12px 12px 20px;
+  flex: 0 0 82%;
+  max-width: 320px;
+
   background: white;
+  padding: 12px 12px 20px;
   border-radius: 15px;
+
   scroll-snap-align: center;
+
   box-shadow: 0 5px 15px #70404a20;
 }
 
 .photo-card img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -165,18 +209,20 @@ h2 {
 
 .photo-card p {
   margin-top: 12px;
+  font-size: 16px;
 }
 
 .controls {
   display: flex;
   justify-content: center;
   gap: 15px;
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
 .controls button {
-  background: #bd7486;
+  background: #b96e83;
   color: white;
+
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -185,60 +231,37 @@ h2 {
 /* PENUTUP */
 
 .ending {
+  padding: 80px 20px;
   text-align: center;
-  padding: 90px 20px;
   line-height: 2;
 }
+
+/* TOMBOL MUSIK */
 
 .music-btn {
   position: fixed;
   bottom: 20px;
   right: 20px;
+
   width: 48px;
   height: 48px;
+
   border-radius: 50%;
-  background: #a9566c;
+  background: #a45169;
   color: white;
+
   font-size: 24px;
   z-index: 10;
 }
 
-/* ANIMASI */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-10deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
+/* ANIMASI BUNGA */
 
 .petal {
   position: fixed;
-  top: -40px;
+  top: -50px;
   pointer-events: none;
   z-index: 5;
+
   animation: fall linear forwards;
 }
 
@@ -249,15 +272,55 @@ h2 {
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* TAMPILAN LAPTOP */
+
 @media (min-width: 768px) {
   .slider {
-    max-width: 1000px;
-    margin: auto;
+    justify-content: flex-start;
   }
 
   .photo-card {
-    flex-basis: 300px;
-    margin: 0;
+    flex-basis: 280px;
+  }
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 480px) {
+  .message-card {
+    padding: 25px 18px;
+  }
+
+  .message p {
+    font-size: 16px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .flower {
+    font-size: 60px;
   }
 }
 
